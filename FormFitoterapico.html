@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro Fitoterápico — ReservaCanabica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Google Sans', Arial, sans-serif;
+      background: #09120e;
+      color: #e2e8f0;
+      font-size: 13px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #064e3b, #065f46);
+      border-bottom: 1px solid #10b981;
+      padding: 14px 16px;
+    }
+
+    .header h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #34d399;
+    }
+
+    .header p {
+      font-size: 10px;
+      color: #6ee7b7;
+      margin-top: 3px;
+    }
+
+    form {
+      padding: 12px 14px 90px;
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: #34d399;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    label .req {
+      color: #ef4444;
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #1f2d20;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: inherit;
+      color: #e2e8f0;
+      background: #111827;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, .15);
+    }
+
+    select option {
+      background: #111827;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .section-title {
+      margin: 16px 0 8px;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #34d399;
+      font-weight: 700;
+      border-left: 2px solid #34d399;
+      padding-left: 8px;
+    }
+
+    .hint {
+      font-size: 10px;
+      color: #374151;
+      margin-top: 3px;
+    }
+
+    /* Bloco ANVISA (cannabis) */
+    .bloco-anvisa {
+      background: #0d1f16;
+      border: 1px solid #1f2d20;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Footer */
+    .footer-btns {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #09120e;
+      border-top: 1px solid #1f2d20;
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #d1fae5;
+      border: 1px solid #10b981;
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #047857, #065f46);
+    }
+
+    .btn-cancel {
+      background: #111827;
+      color: #94a3b8;
+      border: 1px solid #1f2d20;
+    }
+
+    .btn-cancel:hover {
+      background: #1e293b;
+    }
+
+    .msg {
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      display: none;
+    }
+
+    .msg.ok {
+      background: #0d1f16;
+      border: 1px solid #10b981;
+      color: #34d399;
+      display: block;
+    }
+
+    .msg.erro {
+      background: #1c0a0a;
+      border: 1px solid #ef4444;
+      color: #f87171;
+      display: block;
+    }
+
+    .spinner {
+      display: none;
+      text-align: center;
+      padding: 6px;
+      color: #34d399;
+      font-size: 11px;
+    }
+
+    .spinner.show {
+      display: block;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .3
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h1>🌱 Registro Fitoterápico</h1>
+    <p>Componente 11 — Uso de Planta Medicinal · Trilha ANVISA Cannabis</p>
+  </div>
+
+  <form id="form" onsubmit="enviar(event)">
+    <div id="msg" class="msg"></div>
+    <div id="spinner" class="spinner">⟳ Salvando…</div>
+
+    <div class="row2">
+      <div class="field">
+        <label>Data do Uso</label>
+        <input type="date" id="dataUso">
+      </div>
+      <div class="field">
+        <label>Usuário (e-mail/ID) <span class="req">*</span></label>
+        <input type="text" id="usuario" required>
+      </div>
+    </div>
+
+    <!-- ── Cannabis ──────────────────────────────── -->
+    <div class="section-title">Trilha Regulatória ANVISA — Cannabis Medicinal</div>
+    <div class="field">
+      <label>Uso de Cannabis Medicinal?</label>
+      <select id="cannabisMedicinal">
+        <option value="">— Selecione —</option>
+        <option value="Sim">Sim</option>
+        <option value="Não">Não</option>
+      </select>
+      <div class="hint">Se cannabis e uso terapêutico, preencha os campos regulatórios abaixo.</div>
+    </div>
+
+    <div id="blocoAnvisa" class="bloco-anvisa hidden">
+      <div class="row2">
+        <div class="field">
+          <label>Via de Administração <span class="req">*</span></label>
+          <select id="viaAdministracao"></select>
+        </div>
+        <div class="field">
+          <label>Status da Prescrição <span class="req">*</span></label>
+          <select id="prescricaoMedica"></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>Profissional Prescritor</label>
+          <select id="profissionalPrescritor"></select>
+        </div>
+        <div class="field">
+          <label>Conselho Profissional/UF</label>
+          <input type="text" id="conselhoUf" placeholder="ex: CRM-SP 123456">
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label>Tipo de Acesso <span class="req">*</span></label>
+          <select id="tipoAcessoCannabis"></select>
+        </div>
+        <div class="field">
+          <label>Produto Regularizado ANVISA?</label>
+          <select id="produtoRegularizadoAnvisa">
+            <option value="">— Selecione —</option>
+            <option>Sim</option>
+            <option>Não</option>
+            <option>Não informado</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Posologia Detalhada <span class="req">*</span></label>
+        <input type="text" id="posologiaDetalhada" placeholder="ex: 2 gotas sublinguais 2×/dia por 30 dias">
+      </div>
+      <div class="field">
+        <label>Monitoramento Clínico</label>
+        <textarea id="monitoramentoClinico"
+          placeholder="Seguimento clínico, reavaliação, ajuste de dose, multiprofissional…"></textarea>
+      </div>
+    </div>
+
+    <!-- ── Planta ─────────────────────────────── -->
+    <div class="section-title">Identificação da Planta</div>
+
+    <div class="field">
+      <label>Nome Popular da Planta <span class="req">*</span></label>
+      <input type="text" id="nomePlanta" placeholder="ex: Maconha, Cannabis, Erva-de-passarinho…" required>
+    </div>
+    <div class="field">
+      <label>Nome Científico (opcional)</label>
+      <input type="text" id="nomeCientifico" placeholder="ex: Cannabis sativa L.">
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>Parte Utilizada</label>
+        <select id="parteUtilizada"></select>
+      </div>
+      <div class="field">
+        <label>Forma de Uso</label>
+        <select id="formaUso"></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Condição Tratada <span class="req">*</span></label>
+      <select id="condicaoTratada" required></select>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>Dosagem / Quantidade</label>
+        <input type="text" id="dosagem" placeholder="ex: 1 xícara 2×/dia">
+      </div>
+      <div class="field">
+        <label>Duração do Uso</label>
+        <input type="text" id="duracaoUso" placeholder="ex: 7 dias, crônico">
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>Efeito Percebido</label>
+        <input type="text" id="efeitoPercebido" placeholder="ex: Alívio da ansiedade">
+      </div>
+      <div class="field">
+        <label>Intensidade do Efeito</label>
+        <select id="intensidadeEfeito"></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Efeitos Adversos (se houver)</label>
+      <input type="text" id="efeitosColaterais" placeholder="ex: Boca seca, sonolência leve">
+    </div>
+    <div class="field">
+      <label>Fonte do Conhecimento</label>
+      <input type="text" id="fonteConhecimento" placeholder="ex: Avó, benzedeira, tradição familiar">
+    </div>
+    <div class="field">
+      <label>Narrativa Livre</label>
+      <textarea id="narrativa"
+        placeholder="Descreva livremente como e por que utilizou a planta, o contexto, a experiência…"></textarea>
+    </div>
+
+    <div class="footer-btns">
+      <button type="button" class="btn btn-cancel" onclick="google.script.host.close()">Cancelar</button>
+      <button type="submit" class="btn btn-submit">💾 Salvar Registro</button>
+    </div>
+  </form>
+
+  <script>
+    document.getElementById('dataUso').valueAsDate = new Date();
+
+    function preencherSelect(id, opcoes) {
+      const sel = document.getElementById(id);
+      sel.innerHTML = '<option value="">— Selecione —</option>';
+      opcoes.forEach(op => {
+        const o = document.createElement('option');
+        o.value = op; o.textContent = op;
+        sel.appendChild(o);
+      });
+    }
+
+    google.script.run
+      .withSuccessHandler(function (cls) {
+        preencherSelect('parteUtilizada', cls.PARTES_PLANTA);
+        preencherSelect('formaUso', cls.FORMAS_USO);
+        preencherSelect('condicaoTratada', cls.CONDICOES_SAUDE);
+        preencherSelect('intensidadeEfeito', cls.INTENSIDADE_EFEITO);
+        preencherSelect('viaAdministracao', cls.VIAS_ADMINISTRACAO_CANNABIS || []);
+        preencherSelect('prescricaoMedica', cls.STATUS_PRESCRICAO || []);
+        preencherSelect('profissionalPrescritor', cls.TIPO_PROFISSIONAL_PRESCRITOR || []);
+        preencherSelect('tipoAcessoCannabis', cls.TIPO_ACESSO_CANNABIS || []);
+      })
+      .getClassificacoes();
+
+    google.script.run
+      .withSuccessHandler(function (email) {
+        document.getElementById('usuario').value = email;
+      })
+      .getUsuarioAtivo();
+
+    function atualizarBlocoAnvisa() {
+      const isCannabis = document.getElementById('cannabisMedicinal').value === 'Sim';
+      document.getElementById('blocoAnvisa').classList.toggle('hidden', !isCannabis);
+    }
+    document.getElementById('cannabisMedicinal').addEventListener('change', atualizarBlocoAnvisa);
+    atualizarBlocoAnvisa();
+
+    function mostrarMsg(texto, tipo) {
+      const el = document.getElementById('msg');
+      el.textContent = texto;
+      el.className = 'msg ' + tipo;
+      setTimeout(() => { el.className = 'msg'; }, 5000);
+    }
+
+    function enviar(e) {
+      e.preventDefault();
+      const isCannabis = document.getElementById('cannabisMedicinal').value === 'Sim';
+
+      if (isCannabis) {
+        const obrig = [
+          ['viaAdministracao', 'Via de Administração'],
+          ['prescricaoMedica', 'Status da Prescrição'],
+          ['tipoAcessoCannabis', 'Tipo de Acesso'],
+          ['posologiaDetalhada', 'Posologia Detalhada']
+        ];
+        for (const [id, nome] of obrig) {
+          if (!document.getElementById(id).value.trim()) {
+            mostrarMsg('❌ Preencha o campo obrigatório: ' + nome, 'erro');
+            return;
+          }
+        }
+      }
+
+      const dados = {
+        ID_Usuario: document.getElementById('usuario').value,
+        Data_Uso: document.getElementById('dataUso').value,
+        Nome_Popular_Planta: document.getElementById('nomePlanta').value,
+        Nome_Cientifico_Planta: document.getElementById('nomeCientifico').value,
+        Parte_Utilizada: document.getElementById('parteUtilizada').value,
+        Forma_Uso: document.getElementById('formaUso').value,
+        Condicao_Tratada: document.getElementById('condicaoTratada').value,
+        Dosagem_Descricao: document.getElementById('dosagem').value,
+        Duracao_Uso: document.getElementById('duracaoUso').value,
+        Cannabis_Medicinal: document.getElementById('cannabisMedicinal').value,
+        Via_Administracao_Cannabis: document.getElementById('viaAdministracao').value,
+        Prescricao_Medica: document.getElementById('prescricaoMedica').value,
+        Profissional_Prescritor: document.getElementById('profissionalPrescritor').value,
+        Conselho_UF: document.getElementById('conselhoUf').value,
+        Tipo_Acesso_Cannabis: document.getElementById('tipoAcessoCannabis').value,
+        Produto_Regularizado_Anvisa: document.getElementById('produtoRegularizadoAnvisa').value,
+        Posologia_Detalhada: document.getElementById('posologiaDetalhada').value,
+        Monitoramento_Clinico: document.getElementById('monitoramentoClinico').value,
+        Efeito_Percebido: document.getElementById('efeitoPercebido').value,
+        Intensidade_Efeito: document.getElementById('intensidadeEfeito').value,
+        Efeitos_Colaterais: document.getElementById('efeitosColaterais').value,
+        Fonte_Conhecimento: document.getElementById('fonteConhecimento').value,
+        Narrativa_Livre: document.getElementById('narrativa').value
+      };
+
+      document.getElementById('spinner').classList.add('show');
+      google.script.run
+        .withSuccessHandler(function (id) {
+          document.getElementById('spinner').classList.remove('show');
+          mostrarMsg('✅ Registro salvo! ID: ' + id, 'ok');
+          document.getElementById('form').reset();
+          document.getElementById('dataUso').valueAsDate = new Date();
+          atualizarBlocoAnvisa();
+        })
+        .withFailureHandler(function (err) {
+          document.getElementById('spinner').classList.remove('show');
+          mostrarMsg('❌ Erro ao salvar: ' + err.message, 'erro');
+        })
+        .adicionarRegistroFitoterapico(dados);
+    }
+  </script>
+</body>
+
+</html>

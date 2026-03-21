@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro de Ritual — ReservaCanabica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Google Sans', Arial, sans-serif;
+      background: #09120e;
+      color: #e2e8f0;
+      font-size: 13px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #064e3b, #065f46);
+      border-bottom: 1px solid #10b981;
+      padding: 14px 16px;
+    }
+
+    .header h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #34d399;
+    }
+
+    .header p {
+      font-size: 10px;
+      color: #6ee7b7;
+      margin-top: 3px;
+    }
+
+    form {
+      padding: 12px 14px 90px;
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: #34d399;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    label .req {
+      color: #ef4444;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #1f2d20;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: inherit;
+      color: #e2e8f0;
+      background: #111827;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, .15);
+    }
+
+    select option {
+      background: #111827;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .hint {
+      font-size: 10px;
+      color: #374151;
+      margin-top: 3px;
+    }
+
+    .section-title {
+      margin: 16px 0 8px;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #34d399;
+      font-weight: 700;
+      border-left: 2px solid #34d399;
+      padding-left: 8px;
+    }
+
+    .footer-btns {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #09120e;
+      border-top: 1px solid #1f2d20;
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #d1fae5;
+      border: 1px solid #10b981;
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #047857, #065f46);
+    }
+
+    .btn-cancel {
+      background: #111827;
+      color: #94a3b8;
+      border: 1px solid #1f2d20;
+    }
+
+    .btn-cancel:hover {
+      background: #1e293b;
+    }
+
+    .msg {
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      display: none;
+    }
+
+    .msg.ok {
+      background: #0d1f16;
+      border: 1px solid #10b981;
+      color: #34d399;
+      display: block;
+    }
+
+    .msg.erro {
+      background: #1c0a0a;
+      border: 1px solid #ef4444;
+      color: #f87171;
+      display: block;
+    }
+
+    .spinner {
+      display: none;
+      text-align: center;
+      padding: 6px;
+      color: #34d399;
+      font-size: 11px;
+    }
+
+    .spinner.show {
+      display: block;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .3
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h1>🪬 Registro de Ritual</h1>
+    <p>Componente 12 — Práticas Culturais, Espirituais e Cerimônias Tradicionais</p>
+  </div>
+
+  <form id="form" onsubmit="enviar(event)">
+    <div id="msg" class="msg"></div>
+    <div id="spinner" class="spinner">⟳ Salvando…</div>
+
+    <div class="row2">
+      <div class="field">
+        <label>Data do Ritual</label>
+        <input type="date" id="dataRitual">
+      </div>
+      <div class="field">
+        <label>Usuário (e-mail/ID) <span class="req">*</span></label>
+        <input type="text" id="usuario" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Tipo de Ritual <span class="req">*</span></label>
+      <select id="tipoRitual" required></select>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>Nome / Local do Ritual</label>
+        <input type="text" id="nomeLocal" placeholder="ex: Casa da Benzedeira, Roçado Central">
+      </div>
+      <div class="field">
+        <label>Nº de Participantes</label>
+        <input type="number" id="participantes" min="1" placeholder="ex: 12">
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Plantas Utilizadas</label>
+      <input type="text" id="plantasUtilizadas" placeholder="ex: Arruda, Alecrim, Cannabis, Guiné">
+      <div class="hint">Separe por vírgula.</div>
+    </div>
+
+    <div class="section-title">Descrição e Contexto</div>
+
+    <div class="field">
+      <label>Descrição do Ritual <span class="req">*</span></label>
+      <textarea id="descricao" required
+        placeholder="Descreva o ritual: início, desenvolvimento, encerramento, elementos utilizados, cantos, rezas…"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Função Social do Ritual</label>
+      <input type="text" id="funcaoSocial" placeholder="ex: Cura de enfermidade, proteção da roça, passagem de idade">
+    </div>
+
+    <div class="field">
+      <label>Transmissão de Conhecimento</label>
+      <input type="text" id="transmissao" placeholder="ex: Oral de mãe para filha, aprendizagem por observação">
+    </div>
+
+    <div class="field">
+      <label>Sentimento do Registrador</label>
+      <select id="sentimento"></select>
+    </div>
+
+    <div class="section-title">Localização e Notas</div>
+
+    <div class="field">
+      <label>Coordenadas GPS (opcional)</label>
+      <input type="text" id="gps" placeholder="ex: -15.7801, -47.9292">
+      <div class="hint">Latitude, Longitude. Deixe em branco se não disponível.</div>
+    </div>
+
+    <div class="field">
+      <label>Narrativa Livre</label>
+      <textarea id="narrativa"
+        placeholder="Observações antropológicas, impressões pessoais, elementos simbólicos notados…"></textarea>
+    </div>
+
+    <div class="footer-btns">
+      <button type="button" class="btn btn-cancel" onclick="google.script.host.close()">Cancelar</button>
+      <button type="submit" class="btn btn-submit">💾 Salvar Registro</button>
+    </div>
+  </form>
+
+  <script>
+    document.getElementById('dataRitual').valueAsDate = new Date();
+
+    function preencherSelect(id, opcoes) {
+      const sel = document.getElementById(id);
+      sel.innerHTML = '<option value="">— Selecione —</option>';
+      opcoes.forEach(op => {
+        const o = document.createElement('option');
+        o.value = op; o.textContent = op;
+        sel.appendChild(o);
+      });
+    }
+
+    google.script.run
+      .withSuccessHandler(function (cls) {
+        preencherSelect('tipoRitual', cls.TIPOS_RITUAL);
+        preencherSelect('sentimento', cls.SENTIMENTO_GERAL);
+      })
+      .getClassificacoes();
+
+    google.script.run
+      .withSuccessHandler(function (email) {
+        document.getElementById('usuario').value = email;
+      })
+      .getUsuarioAtivo();
+
+    function mostrarMsg(texto, tipo) {
+      const el = document.getElementById('msg');
+      el.textContent = texto;
+      el.className = 'msg ' + tipo;
+      setTimeout(() => { el.className = 'msg'; }, 5000);
+    }
+
+    function enviar(e) {
+      e.preventDefault();
+      const dados = {
+        ID_Usuario: document.getElementById('usuario').value,
+        Data_Ritual: document.getElementById('dataRitual').value,
+        Tipo_Ritual: document.getElementById('tipoRitual').value,
+        Nome_Local: document.getElementById('nomeLocal').value,
+        Participantes_Qtd: document.getElementById('participantes').value,
+        Plantas_Utilizadas: document.getElementById('plantasUtilizadas').value,
+        Descricao_Ritual: document.getElementById('descricao').value,
+        Funcao_Social: document.getElementById('funcaoSocial').value,
+        Transmissao_Conhecimento: document.getElementById('transmissao').value,
+        Sentimento_Registrador: document.getElementById('sentimento').value,
+        GPS_Coordenadas: document.getElementById('gps').value,
+        Narrativa_Livre: document.getElementById('narrativa').value
+      };
+
+      document.getElementById('spinner').classList.add('show');
+      google.script.run
+        .withSuccessHandler(function (id) {
+          document.getElementById('spinner').classList.remove('show');
+          mostrarMsg('✅ Ritual registrado! ID: ' + id, 'ok');
+          document.getElementById('form').reset();
+          document.getElementById('dataRitual').valueAsDate = new Date();
+        })
+        .withFailureHandler(function (err) {
+          document.getElementById('spinner').classList.remove('show');
+          mostrarMsg('❌ Erro: ' + err.message, 'erro');
+        })
+        .adicionarRegistroRitual(dados);
+    }
+  </script>
+</body>
+
+</html>

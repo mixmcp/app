@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saúde e Bem-Estar — ReservaCanabica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Google Sans', Arial, sans-serif;
+      background: #09120e;
+      color: #e2e8f0;
+      font-size: 13px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #064e3b, #065f46);
+      border-bottom: 1px solid #10b981;
+      padding: 14px 16px;
+    }
+
+    .header h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #34d399;
+    }
+
+    .header p {
+      font-size: 10px;
+      color: #6ee7b7;
+      margin-top: 3px;
+    }
+
+    form {
+      padding: 12px 14px 90px;
+    }
+
+    .section-title {
+      background: #0d1f16;
+      border-left: 3px solid #34d399;
+      color: #a7f3d0;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      margin: 14px 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+
+    label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: #34d399;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    label .req {
+      color: #ef4444;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #1f2d20;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: inherit;
+      color: #e2e8f0;
+      background: #111827;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #34d399;
+      box-shadow: 0 0 0 3px rgba(52, 211, 153, .15);
+    }
+
+    select option {
+      background: #111827;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* WHO-5 Likert */
+    .likert-item {
+      margin-bottom: 14px;
+    }
+
+    .likert-question {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 7px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .likert-scale {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 4px;
+    }
+
+    .likert-scale label {
+      text-align: center;
+      font-size: 10px;
+      color: #4b5563;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .likert-scale input[type="radio"] {
+      display: none;
+    }
+
+    .likert-scale .opt {
+      display: block;
+      width: 100%;
+      padding: 5px 2px;
+      border: 1px solid #1f2d20;
+      border-radius: 4px;
+      text-align: center;
+      font-size: 11px;
+      background: #111827;
+      color: #94a3b8;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .likert-scale input[type="radio"]:checked+.opt {
+      background: #065f46;
+      color: #34d399;
+      border-color: #10b981;
+    }
+
+    .likert-scale label:hover .opt {
+      background: #0d1f16;
+      border-color: #34d399;
+    }
+
+    .likert-anchors {
+      display: flex;
+      justify-content: space-between;
+      font-size: 9px;
+      color: #374151;
+      margin-top: 2px;
+    }
+
+    /* Slider */
+    .slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .slider-wrap input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 4px;
+      border: none;
+      box-shadow: none;
+      background: #1f2d20;
+      border-radius: 2px;
+      cursor: pointer;
+      padding: 0;
+      outline: none;
+    }
+
+    .slider-wrap input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #34d399;
+      cursor: pointer;
+      transition: box-shadow 0.15s;
+    }
+
+    .slider-wrap input[type="range"]::-webkit-slider-thumb:hover {
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, .25);
+    }
+
+    .slider-val {
+      min-width: 28px;
+      text-align: center;
+      font-weight: 700;
+      color: #34d399;
+      font-size: 14px;
+    }
+
+    /* Score preview */
+    .score-preview {
+      background: #0d1f16;
+      border: 1px solid #1f2d20;
+      border-radius: 8px;
+      padding: 8px 12px;
+      text-align: center;
+      margin: 8px 0 14px;
+      font-weight: 600;
+      transition: border-color 0.25s;
+    }
+
+    .score-preview span {
+      font-size: 22px;
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .footer-btns {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #09120e;
+      border-top: 1px solid #1f2d20;
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #d1fae5;
+      border: 1px solid #10b981;
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #047857, #065f46);
+    }
+
+    .btn-cancel {
+      background: #111827;
+      color: #94a3b8;
+      border: 1px solid #1f2d20;
+    }
+
+    .btn-cancel:hover {
+      background: #1e293b;
+    }
+
+    .msg {
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      display: none;
+    }
+
+    .msg.ok {
+      background: #0d1f16;
+      border: 1px solid #10b981;
+      color: #34d399;
+      display: block;
+    }
+
+    .msg.erro {
+      background: #1c0a0a;
+      border: 1px solid #ef4444;
+      color: #f87171;
+      display: block;
+    }
+
+    .spinner {
+      display: none;
+      text-align: center;
+      padding: 6px;
+      color: #34d399;
+      font-size: 11px;
+    }
+
+    .spinner.show {
+      display: block;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .3
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h1>❤️ Saúde e Bem-Estar</h1>
+    <p>Componente 13 — WHO-5 (Bem-Estar) + DASS-21 (Clínico) · Avaliação Longitudinal</p>
+  </div>
+
+  <form id="form" onsubmit="enviar(event)">
+    <div id="msg" class="msg"></div>
+    <div id="spinner" class="spinner">⟳ Salvando…</div>
+
+    <div class="row2" style="margin-top:4px">
+      <div class="field">
+        <label>Data da Avaliação</label>
+        <input type="date" id="dataAval">
+      </div>
+      <div class="field">
+        <label>Usuário (e-mail/ID) <span class="req">*</span></label>
+        <input type="text" id="usuario" required>
+      </div>
+    </div>
+
+    <!-- ══ WHO-5 ════════════════════════════════════ -->
+    <div class="section-title">📋 WHO-5 — Índice de Bem-Estar (OMS)</div>
+    <p style="font-size:10px; color:#4b5563; margin-bottom:10px; line-height:1.5;">
+      Nas últimas 2 semanas, com que frequência você se sentiu assim?<br>
+      <strong style="color:#34d399">0</strong> = Nunca &nbsp;|&nbsp; <strong style="color:#34d399">5</strong> = Sempre
+    </p>
+
+    <div id="who5-container"></div>
+
+    <div class="score-preview" id="who5-preview">
+      WHO-5 Score: <span id="who5-score">0</span>/100
+      <span id="who5-interp"
+        style="font-size:10px; color:#6ee7b7; font-weight:400; display:block; margin-top:2px;"></span>
+    </div>
+
+    <!-- ══ DASS-21 ═══════════════════════════════════ -->
+    <div class="section-title">📋 DASS-21 — Indicadores Clínicos</div>
+    <p style="font-size:10px; color:#4b5563; margin-bottom:10px; line-height:1.5;">
+      Escala simplificada (0 = nunca, 3 = quase sempre). Limiares: Dep ≥ 10 | Ans ≥ 8 | Estre ≥ 15.
+    </p>
+
+    <div class="field">
+      <label>Depressão — soma por subescala (0 – 42)</label>
+      <div class="slider-wrap">
+        <input type="range" id="dass21Dep" min="0" max="42" value="0" oninput="updateSlider('dass21Dep','depVal')">
+        <div class="slider-val" id="depVal">0</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Ansiedade (0 – 42)</label>
+      <div class="slider-wrap">
+        <input type="range" id="dass21Ans" min="0" max="42" value="0" oninput="updateSlider('dass21Ans','ansVal')">
+        <div class="slider-val" id="ansVal">0</div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Estresse (0 – 42)</label>
+      <div class="slider-wrap">
+        <input type="range" id="dass21Est" min="0" max="42" value="0" oninput="updateSlider('dass21Est','estVal')">
+        <div class="slider-val" id="estVal">0</div>
+      </div>
+    </div>
+
+    <!-- ══ Dados Complementares ═══════════════════════ -->
+    <div class="section-title">🩺 Dados Complementares</div>
+
+    <div class="field">
+      <label>Condições de Saúde Relatadas</label>
+      <input type="text" id="condicoes" placeholder="ex: Insônia, Ansiedade, Dor nas costas">
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>Nível de Dor (0 – 10)</label>
+        <div class="slider-wrap">
+          <input type="range" id="nivelDor" min="0" max="10" value="0" oninput="updateSlider('nivelDor','dorVal')">
+          <div class="slider-val" id="dorVal">0</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Qualidade do Sono (0 – 10)</label>
+        <div class="slider-wrap">
+          <input type="range" id="qualidadeSono" min="0" max="10" value="5"
+            oninput="updateSlider('qualidadeSono','sonoVal')">
+          <div class="slider-val" id="sonoVal">5</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Percepção Geral de Saúde</label>
+      <select id="percepcaoGeral">
+        <option value="">— Selecione —</option>
+        <option>Muito boa</option>
+        <option>Boa</option>
+        <option>Regular</option>
+        <option>Ruim</option>
+        <option>Muito ruim</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Observações Livres</label>
+      <textarea id="observacoes"
+        placeholder="Relatos adicionais, contexto de vida, eventos recentes que influenciaram o bem-estar…"></textarea>
+    </div>
+
+    <div class="footer-btns">
+      <button type="button" class="btn btn-cancel" onclick="google.script.host.close()">Cancelar</button>
+      <button type="submit" class="btn btn-submit">💾 Salvar Avaliação</button>
+    </div>
+  </form>
+
+  <script>
+    document.getElementById('dataAval').valueAsDate = new Date();
+
+    google.script.run
+      .withSuccessHandler(function (email) {
+        document.getElementById('usuario').value = email;
+      })
+      .getUsuarioAtivo();
+
+    // ── WHO-5 ────────────────────────────────────────
+    const WHO5_PERGUNTAS = [
+      { id: 'w1', texto: 'Senti-me alegre e de bem-humorado(a).' },
+      { id: 'w2', texto: 'Senti-me calmo(a) e relaxado(a).' },
+      { id: 'w3', texto: 'Senti-me ativo(a) e vigoroso(a).' },
+      { id: 'w4', texto: 'Acordei sentindo-me descansado(a) e com energia.' },
+      { id: 'w5', texto: 'A minha vida diária tem estado cheia de coisas que me interessam.' }
+    ];
+
+    const who5Container = document.getElementById('who5-container');
+    WHO5_PERGUNTAS.forEach(q => {
+      const div = document.createElement('div');
+      div.className = 'likert-item';
+      div.innerHTML = `
+      <div class="likert-question">${q.texto}</div>
+      <div class="likert-scale" id="scale-${q.id}">
+        ${[0, 1, 2, 3, 4, 5].map(v => `
+          <label>
+            <input type="radio" name="${q.id}" value="${v}" onchange="calcWho5()">
+            <span class="opt">${v}</span>
+          </label>
+        `).join('')}
+      </div>
+      <div class="likert-anchors"><span>Nunca</span><span>Sempre</span></div>
+    `;
+      who5Container.appendChild(div);
+    });
+
+    function calcWho5() {
+      let soma = 0;
+      WHO5_PERGUNTAS.forEach(q => {
+        const sel = document.querySelector(`input[name="${q.id}"]:checked`);
+        soma += sel ? parseInt(sel.value) : 0;
+      });
+      const score = soma * 4;
+      document.getElementById('who5-score').textContent = score;
+
+      const prev = document.getElementById('who5-preview');
+      const interp = document.getElementById('who5-interp');
+      if (score >= 52) {
+        prev.style.borderColor = '#10b981';
+        interp.textContent = '✅ Bem-estar adequado';
+        interp.style.color = '#34d399';
+      } else if (score >= 28) {
+        prev.style.borderColor = '#f59e0b';
+        interp.textContent = '⚠️ Bem-estar reduzido — monitorar';
+        interp.style.color = '#fbbf24';
+      } else {
+        prev.style.borderColor = '#ef4444';
+        interp.textContent = '🚨 Screening positivo para depressão — atenção diferenciada';
+        interp.style.color = '#f87171';
+      }
+    }
+
+    function updateSlider(inputId, labelId) {
+      document.getElementById(labelId).textContent = document.getElementById(inputId).value;
+    }
+
+    function mostrarMsg(texto, tipo) {
+      const el = document.getElementById('msg');
+      el.textContent = texto;
+      el.className = 'msg ' + tipo;
+      setTimeout(() => { el.className = 'msg'; }, 5000);
+    }
+
+    function getWho5Valor(nome) {
+      const sel = document.querySelector(`input[name="${nome}"]:checked`);
+      return sel ? parseInt(sel.value) : 0;
+    }
+
+    function enviar(e) {
+      e.preventDefault();
+      const dados = {
+        ID_Usuario: document.getElementById('usuario').value,
+        Data_Avaliacao: document.getElementById('dataAval').value,
+        WHO5_Q1: getWho5Valor('w1'),
+        WHO5_Q2: getWho5Valor('w2'),
+        WHO5_Q3: getWho5Valor('w3'),
+        WHO5_Q4: getWho5Valor('w4'),
+        WHO5_Q5: getWho5Valor('w5'),
+        DASS21_Depressao: document.getElementById('dass21Dep').value,
+        DASS21_Ansiedade: document.getElementById('dass21Ans').value,
+        DASS21_Estresse: document.getElementById('dass21Est').value,
+        Condicoes_Relatadas: document.getElementById('condicoes').value,
+        Nivel_Dor: document.getElementById('nivelDor').value,
+        Qualidade_Sono: document.getElementById('qualidadeSono').value,
+        Percepcao_Geral: document.getElementById('percepcaoGeral').value,
+        Observacoes_Livres: document.getElementById('observacoes').value
+      };
+
+      document.getElementById('spinner').classList.add('show');
+      google.script.run
+        .withSuccessHandler(function (id) {
+          document.getElementById('spinner').classList.remove('show');
+          mostrarMsg('✅ Avaliação salva! ID: ' + id, 'ok');
+          document.getElementById('form').reset();
+          document.getElementById('dataAval').valueAsDate = new Date();
+          document.getElementById('who5-score').textContent = '0';
+          document.getElementById('who5-interp').textContent = '';
+          document.getElementById('who5-preview').style.borderColor = '#1f2d20';
+          ['depVal', 'ansVal', 'estVal', 'dorVal'].forEach(id => document.getElementById(id).textContent = '0');
+          document.getElementById('sonoVal').textContent = '5';
+        })
+        .withFailureHandler(function (err) {
+          document.getElementById('spinner').classList.remove('show');
+          mostrarMsg('❌ Erro: ' + err.message, 'erro');
+        })
+        .registrarDadosSaude(dados);
+    }
+  </script>
+</body>
+
+</html>

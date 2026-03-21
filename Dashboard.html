@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ReservaCanabica — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', 'Google Sans', Arial, sans-serif;
+      background: #09120e;
+      color: #e2e8f0;
+      font-size: 13px;
+      min-height: 100vh;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+      border-bottom: 1px solid #10b981;
+      color: #d1fae5;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #34d399;
+    }
+
+    .header p {
+      font-size: 10px;
+      color: #6ee7b7;
+      margin-top: 3px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 14px;
+      color: #34d399;
+      font-size: 11px;
+    }
+
+    .loading.show {
+      display: block;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .4
+      }
+    }
+
+    /* Stats */
+    .section-title {
+      padding: 10px 12px 5px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #34d399;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 0 10px 8px;
+    }
+
+    .stat-card {
+      background: #111827;
+      border: 1px solid #1f2d20;
+      border-radius: 8px;
+      padding: 10px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .stat-card:hover {
+      border-color: #34d399;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(52, 211, 153, .18);
+    }
+
+    .stat-card .num {
+      font-size: 26px;
+      font-weight: 700;
+      color: #34d399;
+      line-height: 1;
+    }
+
+    .stat-card .label {
+      font-size: 9px;
+      color: #6ee7b7;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-top: 4px;
+    }
+
+    .stat-total {
+      background: linear-gradient(135deg, #064e3b, #065f46);
+      border: 1px solid #10b981;
+      border-radius: 8px;
+      padding: 10px;
+      margin: 0 10px 6px;
+      text-align: center;
+    }
+
+    .stat-total .num {
+      font-size: 28px;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    .stat-total .label {
+      font-size: 9px;
+      color: #a7f3d0;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .update-time {
+      text-align: center;
+      font-size: 9px;
+      color: #334155;
+      padding: 2px 12px 6px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #1f2d20;
+      margin: 6px 10px;
+    }
+
+    /* Action buttons */
+    .action-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: calc(100% - 20px);
+      margin: 3px 10px;
+      padding: 8px 12px;
+      background: #111827;
+      color: #d1fae5;
+      border: 1px solid #1f2d20;
+      border-radius: 6px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 11px;
+      font-family: inherit;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s, transform 0.12s;
+    }
+
+    .action-btn:hover {
+      background: #064e3b;
+      border-color: #34d399;
+      transform: translateX(2px);
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #065f46, #047857);
+      color: #d1fae5;
+      border-color: #10b981;
+      font-weight: 600;
+    }
+
+    .action-btn.primary:hover {
+      background: linear-gradient(135deg, #047857, #065f46);
+      border-color: #34d399;
+    }
+
+    .footer {
+      padding: 10px 12px 16px;
+      font-size: 9px;
+      color: #1f2d20;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h1>🌿 ReservaCanabica</h1>
+    <p>Sistema Antropológico e Fitotécnico · GAS + Colab + Gemini</p>
+  </div>
+
+  <div class="loading" id="loading">⟳ Carregando estatísticas…</div>
+
+  <div id="stats-container">
+    <div class="section-title">📊 Registros na Planilha</div>
+    <div class="stats-grid">
+      <div class="stat-card" onclick="abrirForm('abrirFormFitoterapico')" title="Registros Fitoterápicos">
+        <div class="num" id="num-fito">—</div>
+        <div class="label">🌱 Fitoterápicos</div>
+      </div>
+      <div class="stat-card" onclick="abrirForm('abrirFormRitual')" title="Rituais">
+        <div class="num" id="num-ritual">—</div>
+        <div class="label">🪬 Rituais</div>
+      </div>
+      <div class="stat-card" onclick="abrirForm('abrirFormSaude')" title="Saúde e Bem-Estar">
+        <div class="num" id="num-saude">—</div>
+        <div class="label">❤️ Saúde</div>
+      </div>
+      <div class="stat-card" onclick="abrirForm('abrirFormManejo')" title="Manejo Agroflorestal">
+        <div class="num" id="num-manejo">—</div>
+        <div class="label">🌾 Manejo</div>
+      </div>
+    </div>
+
+    <div class="stat-total">
+      <div class="num" id="num-total">—</div>
+      <div class="label">Total de Registros</div>
+    </div>
+
+    <div class="update-time" id="update-time"></div>
+  </div>
+
+  <hr class="divider">
+  <div class="section-title">✍️ Novos Registros</div>
+  <button class="action-btn" onclick="run('abrirFormFitoterapico')"><span>🌱</span> Registro Fitoterápico</button>
+  <button class="action-btn" onclick="run('abrirFormRitual')"><span>🪬</span> Registro de Ritual</button>
+  <button class="action-btn" onclick="run('abrirFormSaude')"><span>❤️</span> Dados de Saúde <small
+      style="color:#6ee7b7">(WHO-5 / DASS-21)</small></button>
+  <button class="action-btn" onclick="run('abrirFormManejo')"><span>🌾</span> Manejo Agroflorestal</button>
+
+  <hr class="divider">
+  <div class="section-title">🔬 Análises</div>
+  <button class="action-btn primary" onclick="run('runManualAnalysis')"><span>▶</span> Análise Completa (Colab +
+    Gemini)</button>
+  <button class="action-btn" onclick="run('runGeminiAnalysis')"><span>🤖</span> Processar Registros com Gemini</button>
+  <button class="action-btn" onclick="run('gerarLaudoCompleto')"><span>📄</span> Gerar Laudo Antropológico</button>
+  <button class="action-btn" onclick="run('analisarUltimaSemana')"><span>📅</span> Análise dos Últimos 7 Dias</button>
+
+  <hr class="divider">
+  <div class="section-title">⚖️ Jurídico</div>
+  <button class="action-btn" onclick="run('verificarProntidaoJuridica')"><span>⚖️</span> Verificar Prontidão
+    Jurídica</button>
+  <button class="action-btn" onclick="run('runSinteseTerapeuticaANVISA')"><span>📊</span> Matriz de Evidências
+    ANVISA</button>
+
+  <hr class="divider">
+  <div class="section-title">⚙️ Sistema</div>
+  <button class="action-btn" onclick="run('inicializarPlanilha')"><span>🗂️</span> Inicializar / Verificar
+    Planilha</button>
+  <button class="action-btn" onclick="run('configurarGatilhos')"><span>⏰</span> Configurar Gatilhos Automáticos</button>
+  <button class="action-btn" onclick="run('abrirConfiguracoes')"><span>⚙️</span> Variáveis de Ambiente</button>
+  <button class="action-btn" onclick="run('arquivarRegistrosAntigos')"><span>🗄️</span> Arquivar Registros
+    Antigos</button>
+
+  <div class="footer">ReservaCanabica · Transcendência Cíclica &amp; Tecnodelia · 2026</div>
+
+  <script>
+    function run(fnName) {
+      google.script.run
+        .withSuccessHandler(() => { })
+        .withFailureHandler(e => alert('Erro: ' + e.message))
+      [fnName]();
+    }
+
+    function abrirForm(fnName) {
+      google.script.run[fnName]();
+    }
+
+    function carregarEstatisticas() {
+      document.getElementById('loading').classList.add('show');
+      google.script.run
+        .withSuccessHandler(function (stats) {
+          document.getElementById('loading').classList.remove('show');
+          document.getElementById('num-fito').textContent = stats.fitoterapicos;
+          document.getElementById('num-ritual').textContent = stats.rituais;
+          document.getElementById('num-saude').textContent = stats.saude;
+          document.getElementById('num-manejo').textContent = stats.manejo;
+          document.getElementById('num-total').textContent = stats.total;
+          document.getElementById('update-time').textContent = '↻ ' + stats.ultima_atualizacao;
+        })
+        .withFailureHandler(function () {
+          document.getElementById('loading').classList.remove('show');
+          document.getElementById('num-total').textContent = '!';
+        })
+        .getEstatisticasDashboard();
+    }
+
+    carregarEstatisticas();
+  </script>
+</body>
+
+</html>
